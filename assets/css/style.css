@@ -628,6 +628,20 @@ h1, h2, h3, h4 { font-family: var(--font-head); color: var(--ink); line-height: 
 .form-success p { color: var(--muted); margin-bottom: 20px; }
 .spinner { width: 18px; height: 18px; border-radius: 50%; border: 2.5px solid rgba(255,255,255,.4); border-top-color: #fff; animation: spin .8s linear infinite; }
 
+/* ---------- Actualités Facebook ---------- */
+.facebook-section { padding-bottom: clamp(48px, 7vw, 80px); }
+.facebook-feed {
+  max-width: 600px;
+  margin: 0 auto;
+  min-height: 600px;
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+.facebook-feed iframe { display: block; width: 100%; max-width: 100%; }
+
 /* ---------- Footer ---------- */
 .site-footer { background: var(--navy-950); color: rgba(255,255,255,.65); padding: 80px 0 30px; margin-top: 90px; position: relative; overflow: hidden; }
 .site-footer::before { content: ""; position: absolute; top: 0; left: 10%; right: 10%; height: 1px; background: linear-gradient(90deg, transparent, var(--red), transparent); }
