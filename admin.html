@@ -126,7 +126,6 @@
       <button class="tab active" data-tab="panel-demandes"><svg class="i"><use href="#i-mail"/></svg>Demandes <span class="count" id="tab-count-demandes">0</span></button>
       <button class="tab" data-tab="panel-catalogue"><svg class="i"><use href="#i-box"/></svg>Catalogue</button>
       <a class="tab tab-link" href="https://app.alutopia.fr/login" target="_blank" rel="noopener noreferrer" aria-label="Ouvrir les devis sur Alutopia"><svg class="i"><use href="#i-file"/></svg>Devis</a>
-      <button class="tab" data-tab="panel-clients"><svg class="i"><use href="#i-users"/></svg>Clients <span class="count count-blue" id="tab-count-clients">0</span></button>
       <button class="tab" data-tab="panel-profil"><svg class="i"><use href="#i-users"/></svg>Mon profil</button>
       <button class="tab" data-tab="panel-employes" id="tab-employes" hidden><svg class="i"><use href="#i-users"/></svg>Comptes employés</button>
     </nav>
@@ -267,41 +266,6 @@
             <tbody id="tbody-produits"><tr><td colspan="5" class="empty">Chargement des produits...</td></tr></tbody>
           </table>
         </div>
-      </div>
-    </section>
-
-    <section class="panel" id="panel-clients">
-      <div class="card-box" id="client-form-box">
-        <h3 id="client-form-title">Ajouter un client</h3>
-        <p id="client-form-msg" class="hint"></p>
-        <form id="form-client" novalidate>
-          <div class="form-grid">
-            <div class="form-group"><label for="cl-nom">Nom</label><input type="text" id="cl-nom" maxlength="80"></div>
-            <div class="form-group"><label for="cl-prenom">Prénom</label><input type="text" id="cl-prenom" maxlength="80"></div>
-            <div class="form-group"><label for="cl-societe">Société</label><input type="text" id="cl-societe" maxlength="120"></div>
-            <div class="form-group"><label for="cl-email">E-mail</label><input type="email" id="cl-email" maxlength="150"></div>
-            <div class="form-group"><label for="cl-telephone">Téléphone</label><input type="tel" id="cl-telephone" maxlength="30"></div>
-          </div>
-          <div class="btn-group">
-            <button type="submit" class="btn btn-primary" id="btn-client-save">Enregistrer</button>
-            <button type="button" class="btn btn-secondary" id="btn-client-annuler" hidden>Annuler</button>
-          </div>
-        </form>
-      </div>
-      <div class="card-box">
-        <div class="section-head">
-          <h3><svg class="i"><use href="#i-users"/></svg>Clients <span class="badge blue" id="clients-count">0</span></h3>
-          <div class="tools">
-            <div class="search"><svg class="i"><use href="#i-search"/></svg><input type="search" id="clients-search" placeholder="Nom, société, e-mail, téléphone"></div>
-          </div>
-        </div>
-        <div class="desktop-table-view table-scroll">
-          <table>
-            <thead><tr><th>Nom</th><th>Société</th><th>E-mail</th><th>Téléphone</th><th></th></tr></thead>
-            <tbody id="tbody-clients"><tr><td colspan="5" class="empty">Chargement...</td></tr></tbody>
-          </table>
-        </div>
-        <div class="mobile-cards-view" id="cards-clients-mobile"><div class="empty">Chargement...</div></div>
       </div>
     </section>
 

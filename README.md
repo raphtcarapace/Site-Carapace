@@ -9,7 +9,7 @@ Pour passer plus tard à https://carapace-technologies.fr, remplacer **partout**
 | Fichier | Rôle |
 |---|---|
 | `index.html` | Le site public, servi à la racine : accueil (domotique et sécurité), configurateur, pages Ajax / Somfy / Yale, fiche produit, contact. `/accueil-domotique.html` redirige en 301 vers `/`. |
-| `admin.html` | **Carapace Portail** : demandes clients, catalogue et clients ; le lien Devis ouvre Alutopia |
+| `admin.html` | **Carapace Portail** : demandes clients, catalogue, profil et comptes employés ; le lien Devis ouvre Alutopia |
 | `mentions-legales.html` | Mentions légales et RGPD (**à compléter**) |
 | `404.html` | Page « introuvable » |
 | `assets/css/style.css` | Design du site |
@@ -17,7 +17,7 @@ Pour passer plus tard à https://carapace-technologies.fr, remplacer **partout**
 | `assets/js/site.js` | Interactions du site : navigation, recherche, filtres, configurateur, formulaire |
 | `assets/js/firebase-config.js` | Configuration Firebase, identique à l'ancienne version |
 | `assets/js/firebase-site.js` | Lecture du catalogue et envoi des demandes |
-| `assets/js/admin.js` | Logique du portail : demandes, catalogue, clients et comptes employés |
+| `assets/js/admin.js` | Logique du portail : demandes, catalogue, profil et comptes employés |
 | `assets/js/devis.js` | Ancien module interne de devis, désormais non chargé par le portail |
 | `assets/js/entreprise-config.js` | Configuration de l'ancien module interne de devis |
 | `assets/img/` | Images optimisées (WebP avec repli JPG/PNG), favicon, image de partage |
