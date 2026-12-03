@@ -110,6 +110,8 @@ body[data-theme="dark"] .btn-dark { background: #fff; color: var(--navy); }
 .stat small { color: var(--muted); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
 .tabs { display: flex; gap: 6px; background: var(--surface); border: 1px solid var(--line); padding: 6px; border-radius: 14px; width: max-content; max-width: 100%; overflow-x: auto; margin-bottom: 18px; box-shadow: var(--shadow); }
 .tab { border: 0; background: transparent; padding: 10px 16px; border-radius: 10px; font-weight: 700; color: var(--muted); cursor: pointer; display: inline-flex; gap: 8px; align-items: center; white-space: nowrap; }
+.tab-link { text-decoration: none; }
+.tab-link:hover { background: var(--surface-2); }
 .tab[hidden], #panel-employes[hidden] { display: none !important; }
 .tab.active { background: var(--navy-900); color: #fff; }
 body[data-theme="dark"] .tab.active { background: #fff; color: var(--navy); }
