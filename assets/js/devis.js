@@ -3,6 +3,7 @@
 // et génération PDF côté navigateur (jsPDF). Aucun envoi d'e-mail depuis le site.
 import { collection, addDoc, getDocs, doc, updateDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
 import { ENTREPRISE } from "./entreprise-config.js";
+import { contenuPack } from "./catalogue-contenu.js";
 
 const STATUTS = { brouillon: 'Brouillon', envoye: 'Envoyé', accepte: 'Accepté', refuse: 'Refusé' };
 const NOMS_MARQUES = { ajax: 'Ajax', somfy: 'Somfy', yale: 'Yale Home' };
@@ -27,53 +28,6 @@ function ajouterJours(iso, j) { const d = new Date(iso + 'T12:00:00'); d.setDate
 function dateFr(iso) { if (!iso) return '—'; const [y, m, d] = String(iso).split('-'); return d && m && y ? `${d}/${m}/${y}` : String(iso); }
 function tsToMs(t) { if (!t) return 0; if (typeof t.toMillis === 'function') return t.toMillis(); if (t.seconds) return t.seconds * 1000; const x = new Date(t).getTime(); return isNaN(x) ? 0 : x; }
 
-function texteSansHtml(s) {
-    return String(s || '')
-        .replace(/<br\s*\/?>/gi, '\n')
-        .replace(/<\/(p|div|li|h[1-6])>/gi, '\n')
-        .replace(/<[^>]+>/g, '')
-        .replace(/&nbsp;/gi, ' ')
-        .replace(/&amp;/gi, '&')
-        .replace(/&lt;/gi, '<')
-        .replace(/&gt;/gi, '>')
-        .replace(/&quot;/gi, '"')
-        .replace(/&#39;|&apos;/gi, "'");
-}
-function titreApresComposition(ligne) {
-    const low = ligne.toLowerCase().replace(/\s+/g, ' ').trim();
-    return low.includes('points forts')
-        || low.includes('caractéristiques')
-        || low.includes('caracteristiques')
-        || low.startsWith('fiche officielle')
-        || low.startsWith('spécifications')
-        || low.startsWith('specifications');
-}
-function contenuDepuisDescription(html) {
-    const lignes = texteSansHtml(html).split('\n').map((l) => l.trim()).filter(Boolean);
-    let dans = false;
-    const items = [];
-    lignes.forEach((ligne) => {
-        if (!dans) {
-            if (ligne.toLowerCase().includes('composition du kit')) dans = true;
-            return;
-        }
-        if (titreApresComposition(ligne)) { dans = false; return; }
-        if (!dans) return;
-        const coupure = ligne.indexOf(' : ');
-        const nom = (coupure >= 0 ? ligne.slice(0, coupure) : ligne).trim();
-        if (nom) items.push(nom);
-    });
-    return items;
-}
-/** Noms du pack : contenu_pack s'il est rempli, sinon la section « Composition du kit ». */
-export function contenuPack(produit) {
-    if (!produit) return [];
-    if (Array.isArray(produit.contenu_pack)) {
-        const lignes = produit.contenu_pack.map((s) => String(s || '').trim()).filter(Boolean);
-        if (lignes.length) return lignes;
-    }
-    return contenuDepuisDescription(produit.description_longue);
-}
 function urlImageSure(url) {
     const s = String(url || '').trim();
     if (!s || /^(javascript|data|vbscript):/i.test(s)) return '';
@@ -797,7 +751,7 @@ export function initDevis({ db, toast, getProduits, ouvrirOnglet, getContact, pr
         pdf.text(txt(E.nom || 'Carapace').toUpperCase(), M + 19, y + 5, { charSpace: 1.2 });
         pdf.setFont('helvetica', 'normal'); pdf.setFontSize(8.5); pdf.setTextColor(...GRIS);
         pdf.text(txt(E.slogan || ''), M + 19, y + 10);
-        const infos = [E.raison_sociale, E.adresse, E.code_postal_ville, E.siret ? 'SIRET : ' + E.siret : ''].filter((v) => v && !String(v).includes('[À COMPLÉTER]')).map(txt);
+        const infos = [E.raison_sociale, E.adresse, E.code_postal_ville, E.siret ? 'SIRET : ' + E.siret : ''].filter(Boolean).map(txt);
         pdf.setFontSize(8.2); pdf.setTextColor(51, 65, 85);
         let yi = y + 22;
         infos.forEach((l) => { const parts = pdf.splitTextToSize(l, 92); pdf.text(parts, M, yi); yi += parts.length * 3.9; });

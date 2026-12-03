@@ -5,12 +5,12 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebas
 import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
 import { getFirestore, collection, addDoc, getDocs, doc, getDoc, setDoc, updateDoc, deleteDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
 import { firebaseConfig } from "./firebase-config.js";
-import { initDevis, contenuPack } from "./devis.js?v=12";
+import { contenuPack } from "./catalogue-contenu.js";
 import { initCatalogueMaj } from "./catalogue-maj.js";
 
 // raphtech.ia@gmail.com — seul UID autorisé à ouvrir « Comptes employés » et à écrire employes.
 const SUPER_ADMIN_UIDS = ['2leWLfhkJOYvLD55icJff5FraC63'];
-// test@gmail.com — admin du catalogue, des demandes, des devis et des commandes. Pas de gestion des comptes.
+// test@gmail.com — admin du catalogue, des demandes et des commandes. Pas de gestion des comptes.
 const PROPRIETAIRE_UIDS = ['qQDrA5N6atXjrRCuKGJR3NdFIyf2'];
 
 const app = initializeApp(firebaseConfig);
@@ -22,6 +22,7 @@ const authSecondaire = getAuth(appSecondaire);
 let modeEdition = false;
 let idEditionCourant = null;
 let contactsData = [];
+let profilCourant = null;
 window.produitsData = {};
 
 const $ = (id) => document.getElementById(id);
@@ -85,39 +86,12 @@ document.querySelectorAll('.year').forEach((e) => (e.textContent = new Date().ge
 
 // ---------- Onglets ----------
 function ouvrirOnglet(id) {
-    document.querySelectorAll('.tab').forEach((t) => t.classList.toggle('active', t.dataset.tab === id));
+    document.querySelectorAll('.tab[data-tab]').forEach((t) => t.classList.toggle('active', t.dataset.tab === id));
     document.querySelectorAll('.panel').forEach((p) => p.classList.toggle('active', p.id === id));
 }
-document.querySelectorAll('.tab').forEach((t) => t.addEventListener('click', () => ouvrirOnglet(t.dataset.tab)));
+document.querySelectorAll('.tab[data-tab]').forEach((t) => t.addEventListener('click', () => ouvrirOnglet(t.dataset.tab)));
 
-// ---------- Profil ----------
-let profilCourant = null;
-function contactPourDevis() {
-    const user = auth.currentUser;
-    const prenom = String(profilCourant && profilCourant.prenom || '').trim();
-    const nom = String(profilCourant && profilCourant.nom || '').trim();
-    return {
-        nom: [prenom, nom].filter(Boolean).join(' '),
-        telephone: String(profilCourant && profilCourant.telephone || '').trim(),
-        email: (user && user.email) || '',
-        uid: user ? user.uid : ''
-    };
-}
-function profilIncomplet() {
-    return !contactPourDevis().nom;
-}
-
-// ---------- Devis ----------
 let clientsData = [];
-const devis = initDevis({
-    db, toast, ouvrirOnglet,
-    getProduits: () => window.produitsData || {},
-    getContact: contactPourDevis,
-    profilIncomplet,
-    ouvrirProfil: () => ouvrirOnglet('panel-profil'),
-    getClients: () => clientsData,
-    creerClient: (fiche) => enregistrerClient(fiche)
-});
 const catalogueMaj = initCatalogueMaj({
     db,
     toast,
@@ -240,12 +214,8 @@ function ouvrirPortail(user) {
     $('hello').innerText = (h >= 18 || h < 5 ? 'Bonsoir' : 'Bonjour') + ' 👋';
     chargerContactsAdmin();
     chargerProduitsAdmin();
-    devis.chargerDevis();
     chargerProfil();
     chargerClients();
-    const uid = user && user.uid;
-    const importBtn = $('btn-importer-clients');
-    if (importBtn) importBtn.hidden = !(SUPER_ADMIN_UIDS.includes(uid) || PROPRIETAIRE_UIDS.includes(uid));
 }
 
 onAuthStateChanged(auth, async (user) => {
@@ -290,7 +260,6 @@ $('quick-add-product').addEventListener('click', () => {
 $('refresh-dashboard').addEventListener('click', async () => {
     await chargerContactsAdmin();
     await chargerProduitsAdmin();
-    await     devis.chargerDevis();
     await chargerClients();
     if (auth.currentUser && estSuperAdminUid(auth.currentUser.uid)) await chargerEmployes();
     toast('Données actualisées');
@@ -348,7 +317,6 @@ async function chargerProfil() {
         profilCourant = null;
     }
     remplirFormulaireProfil();
-    if (devis.rafraichirContact) devis.rafraichirContact();
 }
 function montrerErreurProfil(texte) {
     const p = $('profil-erreur');
@@ -383,7 +351,6 @@ $('form-profil').addEventListener('submit', async (e) => {
         await setDoc(doc(db, 'profils', user.uid), fiche);
         profilCourant = { ...fiche, email: user.email || '' };
         toast('Profil enregistré.');
-        if (devis.rafraichirContact) devis.rafraichirContact();
     } catch (err) {
         console.error(err);
         montrerErreurProfil("Le profil n'a pas pu être enregistré.");
@@ -468,7 +435,7 @@ function afficherContacts() {
             <td><a href="${esc(contactLink)}" class="contact-link">${esc(contact) || '—'}</a></td>
             <td><span class="badge">${esc(d.raison || '—')}</span></td>
             <td class="msg-cell">${d.message ? esc(d.message) : '<em>Aucune précision</em>'}</td>
-            <td style="white-space:nowrap;"><button class="btn-sm-edit" data-devis-contact="${esc(id)}"><svg class="i"><use href="#i-file"/></svg>Créer un devis</button> <button class="btn-sm-del" data-del-contact="${esc(id)}" title="Supprimer"><svg class="i"><use href="#i-trash"/></svg></button></td>`;
+            <td style="white-space:nowrap;"><button class="btn-sm-del" data-del-contact="${esc(id)}" title="Supprimer"><svg class="i"><use href="#i-trash"/></svg></button></td>`;
         tbody.appendChild(tr);
 
         const card = document.createElement('div');
@@ -483,7 +450,6 @@ function afficherContacts() {
             ${d.message ? `<div class="contact-card-msg">${esc(d.message)}</div>` : ''}
             <div class="contact-card-footer">
                 <a href="${esc(contactLink)}" class="btn-sm">Contacter</a>
-                <button class="btn-sm-edit" data-devis-contact="${esc(id)}">Créer un devis</button>
                 <button class="btn-sm-del" data-del-contact="${esc(id)}">Supprimer</button>
             </div>`;
         mobileContainer.appendChild(card);
@@ -494,11 +460,6 @@ $('admin-filter-raison').addEventListener('change', afficherContacts);
 document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-del-contact]');
     if (b) window.supprimerContact(b.getAttribute('data-del-contact'));
-    const dv = e.target.closest('[data-devis-contact]');
-    if (dv) {
-        const dem = contactsData.find((c) => c.id === dv.getAttribute('data-devis-contact'));
-        if (dem) devis.creerDepuisDemande(dem);
-    }
 });
 
 window.supprimerContact = async function (id) {
@@ -1023,33 +984,5 @@ document.addEventListener('click', async (e) => {
     } catch (err) {
         console.error(err);
         toast("Le client n'a pas pu être supprimé.", 'err');
-    }
-});
-$('btn-importer-clients').addEventListener('click', async () => {
-    if (!confirm('Créer les fiches manquantes à partir des devis déjà enregistrés ?')) return;
-    try {
-        const snap = await getDocs(collection(db, 'devis'));
-        let crees = 0, ignores = 0;
-        for (const d of snap.docs) {
-            const cl = (d.data() || {}).client || {};
-            const email = String(cl.email || '').trim();
-            const telephone = String(cl.telephone || '').trim();
-            let mail = email, tel = telephone;
-            if (!mail || !tel) {
-                String(cl.contact || '').split(/[·,;/]/).map((s) => s.trim()).filter(Boolean).forEach((b) => {
-                    if (!mail && b.includes('@')) mail = b;
-                    else if (!tel && /\d/.test(b)) tel = b;
-                });
-            }
-            const fiche = { nom: cl.nom || '', prenom: cl.prenom || '', societe: cl.societe || '', email: mail, telephone: tel };
-            if (!fiche.nom && !fiche.prenom && !fiche.societe && !fiche.email && !fiche.telephone) { ignores++; continue; }
-            if (trouverDoublonClient(fiche.email, fiche.telephone)) { ignores++; continue; }
-            const res = await enregistrerClient(fiche);
-            if (res && res.client) crees++; else ignores++;
-        }
-        toast(`${crees} client${crees > 1 ? 's' : ''} importé${crees > 1 ? 's' : ''}. ${ignores} déjà présents ou vides.`);
-    } catch (err) {
-        console.error(err);
-        toast("L'import n'a pas abouti.", 'err');
     }
 });
