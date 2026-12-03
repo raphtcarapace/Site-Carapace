@@ -2,14 +2,14 @@
 
 Site statique (HTML, CSS, JavaScript), sans étape de compilation. Il est hébergé sur Firebase Hosting (projet `carapace-6ffff`), à la racine du domaine : https://carapace-6ffff.web.app
 
-Pour passer plus tard à https://carapace-technologies.fr, remplacer **partout** la chaîne `https://carapace-6ffff.web.app` (canonical, Open Graph, JSON-LD, `sitemap.xml`, `robots.txt`, script de redirection GitHub Pages). Puis ajouter ce domaine dans Firebase Authentication, domaines autorisés.
+Pour passer plus tard à https://carapace-technologies.fr, remplacer **partout** la chaîne `https://carapace-6ffff.web.app` (canonical, Open Graph, JSON-LD, `sitemap.xml`, `robots.txt`). Puis ajouter ce domaine dans Firebase Authentication, domaines autorisés.
 
 ## Structure
 
 | Fichier | Rôle |
 |---|---|
 | `index.html` | Le site public, servi à la racine : accueil (domotique et sécurité), configurateur, pages Ajax / Somfy / Yale, fiche produit, contact. `/accueil-domotique.html` redirige en 301 vers `/`. |
-| `admin.html` | **Carapace Portail** : demandes clients, gestion du catalogue et **devis** (connexion Firebase) |
+| `admin.html` | **Carapace Portail** : demandes clients, catalogue et clients ; le lien Devis ouvre Alutopia |
 | `mentions-legales.html` | Mentions légales et RGPD (**à compléter**) |
 | `404.html` | Page « introuvable » |
 | `assets/css/style.css` | Design du site |
@@ -17,9 +17,9 @@ Pour passer plus tard à https://carapace-technologies.fr, remplacer **partout**
 | `assets/js/site.js` | Interactions du site : navigation, recherche, filtres, configurateur, formulaire |
 | `assets/js/firebase-config.js` | Configuration Firebase, identique à l'ancienne version |
 | `assets/js/firebase-site.js` | Lecture du catalogue et envoi des demandes |
-| `assets/js/admin.js` | Logique du portail |
-| `assets/js/devis.js` | Onglet Devis : création, enregistrement (collection `devis`) et PDF |
-| `assets/js/entreprise-config.js` | **Vos infos d'entreprise** affichées sur les devis PDF (SIRET, adresse...) : **à compléter** |
+| `assets/js/admin.js` | Logique du portail : demandes, catalogue, clients et comptes employés |
+| `assets/js/devis.js` | Ancien module interne de devis, désormais non chargé par le portail |
+| `assets/js/entreprise-config.js` | Configuration de l'ancien module interne de devis |
 | `assets/img/` | Images optimisées (WebP avec repli JPG/PNG), favicon, image de partage |
 | `firebase.json`, `.firebaserc` | Hébergement Firebase (site public à la racine). Les règles Firestore ne sont pas dans `firebase.json`. |
 | `firestore.rules` | Règles de sécurité **prêtes à publier** (avec votre UID administrateur) |
@@ -35,10 +35,6 @@ Les modules Firebase ne fonctionnent pas si on ouvre le fichier en double-cliqua
 - **VS Code** : installez l'extension « Live Server », faites un clic droit sur `index.html` puis choisissez « Open with Live Server ».
 - **Ou en terminal**, dans ce dossier : `python3 -m http.server 8000`, puis ouvrez http://localhost:8000
 
-## À compléter avant la mise en ligne
-
-Recherchez `À COMPLÉTER` dans tous les fichiers (Ctrl+Maj+F dans VS Code). Ces mentions sont surlignées en jaune sur le site pour ne pas les oublier.
-
 ## Sécurité (important)
 
 Copiez **tout** le contenu de `firestore.rules` dans Console Firebase, puis Firestore Database, onglet Règles, puis **Publier**. Il contient déjà votre UID administrateur et la collection `devis`. Connectez-vous au portail avec **ce** compte. Ensuite :
@@ -46,14 +42,9 @@ Copiez **tout** le contenu de `firestore.rules` dans Console Firebase, puis Fire
 - dans Authentication, désactivez la création de comptes par les visiteurs si elle est active ;
 - vérifiez qu'il n'existe aucun autre compte que le vôtre.
 
-## Devis (onglet « Devis » du portail)
+## Devis
 
-- **Nouveau devis**, ou bouton **« Créer un devis »** sur une demande client : le client, le motif et le message sont repris automatiquement.
-- Lignes **depuis le catalogue** (le prix TTC du catalogue est converti en HT selon la TVA choisie) ou **lignes libres** (installation, main d'œuvre, déplacement...).
-- Quantités, remise (% ou €), TVA 20 / 10 / 5,5 / 0 % ou « TVA non applicable, art. 293 B du CGI », acompte.
-- Numéro automatique `DEV-2026-0001`, date de validité, statut (brouillon, envoyé, accepté, refusé), recherche, duplication, suppression.
-- **PDF** téléchargé sur votre appareil, à envoyer vous-même au client (le site n'envoie aucun e-mail).
-- Complétez d'abord `assets/js/entreprise-config.js` (raison sociale, adresse, SIRET, assurance, conditions de paiement) : ces infos apparaissent sur chaque PDF.
+Le lien **Devis** du portail ouvre [Alutopia](https://app.alutopia.fr/login) dans un nouvel onglet. La création et la gestion des devis ne se font plus dans le portail Firebase. Les anciens documents Firestore ne sont pas supprimés.
 
 ## Mise à jour du catalogue sans fil
 

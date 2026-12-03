@@ -2,14 +2,6 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<script>
-(function () {
-  if (!/github\.io$/i.test(location.hostname)) return;
-  var path = location.pathname.replace(/^\/Site-Carapace(?=\/|$)/, "") || "/";
-  if (path.charAt(0) !== "/") path = "/" + path;
-  location.replace("https://carapace-6ffff.web.app" + path + location.search + location.hash);
-})();
-</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Carapace Portail · Espace administrateur</title>
 <meta name="robots" content="noindex, nofollow">
@@ -20,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/admin.css?v=13">
+<link rel="stylesheet" href="assets/css/admin.css?v=14">
 <script>document.documentElement.style.background=(localStorage.getItem('carapace-admin-theme')==='dark')?'#070b14':'';</script>
 </head>
 <body data-theme="light">
@@ -62,11 +54,10 @@
     </a>
     <div>
       <h1>Votre espace de <em>pilotage</em> Carapace.</h1>
-      <p class="lead">Suivez les demandes de devis, gérez le catalogue Ajax, Somfy et Yale Home et mettez en avant vos meilleures offres, en temps réel.</p>
+      <p class="lead">Suivez les demandes reçues, gérez le catalogue Ajax, Somfy et Yale Home et mettez en avant vos meilleures offres, en temps réel.</p>
       <div class="auth-feats">
         <div class="auth-feat"><span class="ic"><svg class="i"><use href="#i-mail"/></svg></span><div><b>Demandes clients</b><small>Toutes les demandes du formulaire, au même endroit</small></div></div>
         <div class="auth-feat"><span class="ic"><svg class="i"><use href="#i-box"/></svg></span><div><b>Catalogue en direct</b><small>Ajout, modification et mise en avant des produits</small></div></div>
-        <div class="auth-feat"><span class="ic"><svg class="i"><use href="#i-shield"/></svg></span><div><b>Accès sécurisé</b><small>Connexion Firebase Authentication</small></div></div>
       </div>
     </div>
     <div class="auth-foot">© <span class="year">2026</span> Carapace · Accès réservé à l'équipe</div>
@@ -96,7 +87,6 @@
           <span>Mot de passe oublié : contactez le responsable.</span>
         </div>
       </form>
-      <div class="auth-note"><svg class="i"><use href="#i-shield"/></svg><span>Espace privé. Les identifiants sont gérés dans la console Firebase (Authentication).</span></div>
     </div>
   </section>
 </div>
@@ -132,13 +122,13 @@
       <div class="stat"><span class="ic"><svg class="i"><use href="#i-shield"/></svg></span><div><b id="stat-marques">0</b><small>Marques</small></div></div>
     </section>
 
-    <nav class="tabs" role="tablist">
-      <button class="tab active" data-tab="panel-demandes" role="tab"><svg class="i"><use href="#i-mail"/></svg>Demandes <span class="count" id="tab-count-demandes">0</span></button>
-      <button class="tab" data-tab="panel-catalogue" role="tab"><svg class="i"><use href="#i-box"/></svg>Catalogue</button>
-      <button class="tab" data-tab="panel-devis" role="tab"><svg class="i"><use href="#i-file"/></svg>Devis <span class="count count-blue" id="tab-count-devis">0</span></button>
-      <button class="tab" data-tab="panel-clients" role="tab"><svg class="i"><use href="#i-users"/></svg>Clients <span class="count count-blue" id="tab-count-clients">0</span></button>
-      <button class="tab" data-tab="panel-profil" role="tab"><svg class="i"><use href="#i-users"/></svg>Mon profil</button>
-      <button class="tab" data-tab="panel-employes" id="tab-employes" role="tab" hidden><svg class="i"><use href="#i-users"/></svg>Comptes employés</button>
+    <nav class="tabs" aria-label="Navigation du portail">
+      <button class="tab active" data-tab="panel-demandes"><svg class="i"><use href="#i-mail"/></svg>Demandes <span class="count" id="tab-count-demandes">0</span></button>
+      <button class="tab" data-tab="panel-catalogue"><svg class="i"><use href="#i-box"/></svg>Catalogue</button>
+      <a class="tab tab-link" href="https://app.alutopia.fr/login" target="_blank" rel="noopener noreferrer" aria-label="Ouvrir les devis sur Alutopia"><svg class="i"><use href="#i-file"/></svg>Devis</a>
+      <button class="tab" data-tab="panel-clients"><svg class="i"><use href="#i-users"/></svg>Clients <span class="count count-blue" id="tab-count-clients">0</span></button>
+      <button class="tab" data-tab="panel-profil"><svg class="i"><use href="#i-users"/></svg>Mon profil</button>
+      <button class="tab" data-tab="panel-employes" id="tab-employes" hidden><svg class="i"><use href="#i-users"/></svg>Comptes employés</button>
     </nav>
 
     <!-- 1. DEMANDES CLIENTS -->
@@ -280,161 +270,6 @@
       </div>
     </section>
 
-    <!-- 4. DEVIS -->
-    <section class="panel" id="panel-devis">
-      <!-- Liste des devis -->
-      <div class="card-box" id="devis-liste-box">
-        <div class="section-head">
-          <h3><svg class="i"><use href="#i-file"/></svg>Mes devis <span class="badge blue" id="devis-count">0</span></h3>
-          <div class="tools">
-            <div class="search"><svg class="i"><use href="#i-search"/></svg><input type="search" id="devis-search" placeholder="N° de devis, client..."></div>
-            <select id="devis-filter-statut" aria-label="Filtrer par statut">
-              <option value="all">Tous les statuts</option>
-              <option value="brouillon">Brouillon</option>
-              <option value="envoye">Envoyé</option>
-              <option value="accepte">Accepté</option>
-              <option value="refuse">Refusé</option>
-            </select>
-            <button class="btn btn-primary" id="btn-nouveau-devis" type="button"><svg class="i"><use href="#i-plus"/></svg>Nouveau devis</button>
-          </div>
-        </div>
-        <div class="devis-kpis" id="devis-kpis"></div>
-        <div class="table-scroll">
-          <table>
-            <thead><tr><th>N°</th><th>Client</th><th>Date</th><th>Total TTC</th><th>Statut</th><th>Actions</th></tr></thead>
-            <tbody id="tbody-devis"><tr><td colspan="6" class="empty">Chargement des devis...</td></tr></tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- Éditeur de devis -->
-      <div id="devis-editeur" hidden>
-        <div id="dv-contact-banner" class="profil-banner" hidden>
-          <span>Complétez votre profil pour afficher votre nom sur les devis</span>
-          <button type="button" class="btn btn-secondary" id="dv-aller-profil">Mon profil</button>
-        </div>
-        <div class="devis-topbar">
-          <button class="btn btn-ghost" type="button" id="btn-devis-retour"><svg class="i"><use href="#i-back"/></svg>Retour aux devis</button>
-          <div class="devis-topbar-title"><span id="dv-titre">Nouveau devis</span> <span class="statut-pill" id="dv-statut-pill">Brouillon</span></div>
-          <div class="devis-topbar-actions">
-            <button class="btn btn-secondary" type="button" id="btn-devis-pdf"><svg class="i"><use href="#i-download"/></svg>PDF</button>
-            <button class="btn btn-primary" type="button" id="btn-devis-save"><svg class="i"><use href="#i-check-circle"/></svg>Enregistrer</button>
-          </div>
-        </div>
-
-        <form id="form-devis" class="devis-grid" novalidate>
-          <div class="devis-main">
-            <div class="card-box" id="dv-votre-contact">
-              <h3><svg class="i"><use href="#i-users"/></svg>Votre contact</h3>
-              <p id="dv-contact-texte" class="hint"></p>
-            </div>
-            <div class="card-box">
-              <h3><svg class="i"><use href="#i-file"/></svg>Informations</h3>
-              <div class="form-grid g4">
-                <div class="form-group"><label for="dv-numero">N° de devis</label><input type="text" id="dv-numero" required></div>
-                <div class="form-group"><label for="dv-date">Date</label><input type="date" id="dv-date" required></div>
-                <div class="form-group"><label for="dv-validite">Valable jusqu'au</label><input type="date" id="dv-validite" required></div>
-                <div class="form-group"><label for="dv-statut">Statut</label>
-                  <select id="dv-statut"><option value="brouillon">Brouillon</option><option value="envoye">Envoyé</option><option value="accepte">Accepté</option><option value="refuse">Refusé</option></select></div>
-                <div class="form-group full"><label for="dv-objet">Objet du devis</label><input type="text" id="dv-objet" placeholder="Ex : Installation d'une alarme Ajax - maison avec extérieur"></div>
-              </div>
-            </div>
-
-            <div class="card-box">
-              <div class="section-head">
-                <h3><svg class="i"><use href="#i-users"/></svg>Client <span class="badge blue" id="dv-demande-lien" hidden>Lié à une demande</span></h3>
-                <button class="btn btn-secondary" type="button" id="btn-nouveau-client-devis">+ Nouveau client</button>
-              </div>
-              <div class="client-pick">
-                <label for="dv-client-recherche">Rechercher dans la base clients</label>
-                <input type="search" id="dv-client-recherche" placeholder="Nom, société, e-mail ou téléphone" autocomplete="off">
-                <div class="client-resultats" id="dv-client-resultats" hidden></div>
-                <p class="hint" id="dv-client-lie" hidden></p>
-              </div>
-              <div class="card-box inner" id="dv-nouveau-client" hidden>
-                <h3>Nouveau client</h3>
-                <p id="dv-nouveau-client-msg" class="hint"></p>
-                <div class="form-grid">
-                  <div class="form-group"><label for="dv-nc-nom">Nom</label><input type="text" id="dv-nc-nom" maxlength="80"></div>
-                  <div class="form-group"><label for="dv-nc-prenom">Prénom</label><input type="text" id="dv-nc-prenom" maxlength="80"></div>
-                  <div class="form-group"><label for="dv-nc-societe">Société</label><input type="text" id="dv-nc-societe" maxlength="120"></div>
-                  <div class="form-group"><label for="dv-nc-email">E-mail</label><input type="email" id="dv-nc-email" maxlength="150"></div>
-                  <div class="form-group"><label for="dv-nc-telephone">Téléphone</label><input type="tel" id="dv-nc-telephone" maxlength="30"></div>
-                </div>
-                <div class="btn-group">
-                  <button class="btn btn-primary" type="button" id="btn-creer-client-devis">Créer et sélectionner</button>
-                  <button class="btn btn-secondary" type="button" id="btn-annuler-client-devis">Annuler</button>
-                </div>
-              </div>
-              <div class="form-grid">
-                <div class="form-group"><label for="dv-client-nom">Nom *</label><input type="text" id="dv-client-nom" required></div>
-                <div class="form-group"><label for="dv-client-prenom">Prénom</label><input type="text" id="dv-client-prenom"></div>
-                <div class="form-group"><label for="dv-client-societe">Société (facultatif)</label><input type="text" id="dv-client-societe"></div>
-                <div class="form-group"><label for="dv-client-contact">E-mail / téléphone</label><input type="text" id="dv-client-contact"></div>
-                <div class="form-group full"><label for="dv-client-adresse">Adresse (chantier / facturation)</label><textarea id="dv-client-adresse" rows="2" placeholder="N° et rue, code postal, ville"></textarea></div>
-              </div>
-            </div>
-
-            <div class="card-box">
-              <div class="section-head">
-                <h3><svg class="i"><use href="#i-box"/></svg>Prestations &amp; équipements</h3>
-                <div class="tools">
-                  <button class="btn btn-secondary" type="button" id="btn-ligne-catalogue"><svg class="i"><use href="#i-search"/></svg>Depuis le catalogue</button>
-                  <div class="dropdown">
-                    <button class="btn btn-secondary" type="button" id="btn-ligne-libre"><svg class="i"><use href="#i-plus"/></svg>Ligne libre</button>
-                    <div class="dropdown-menu" id="menu-ligne-libre">
-                      <button type="button" data-preset="Installation et mise en service">Installation et mise en service</button>
-                      <button type="button" data-preset="Main d'œuvre" data-unite="h">Main d'œuvre (heure)</button>
-                      <button type="button" data-preset="Déplacement">Déplacement</button>
-                      <button type="button" data-preset="Paramétrage de l'application et formation">Paramétrage de l'application et formation</button>
-                      <button type="button" data-preset="">Ligne vide</button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="table-scroll">
-                <table class="lignes">
-                  <thead><tr><th style="width:44%">Désignation</th><th>Qté</th><th>PU HT (€)</th><th>Total HT</th><th></th></tr></thead>
-                  <tbody id="dv-lignes"></tbody>
-                </table>
-              </div>
-              <p class="hint" id="dv-lignes-hint">Les prix du catalogue sont TTC : ils sont convertis automatiquement en HT selon le taux de TVA choisi.</p>
-            </div>
-
-            <div class="card-box">
-              <h3><svg class="i"><use href="#i-edit"/></svg>Notes &amp; conditions</h3>
-              <div class="form-group"><label for="dv-notes">Note au client (affichée sur le devis)</label><textarea id="dv-notes" rows="3" placeholder="Ex : Suite à notre visite du..., voici la proposition pour..."></textarea></div>
-              <div class="form-group"><label for="dv-conditions">Conditions</label><textarea id="dv-conditions" rows="5"></textarea></div>
-            </div>
-          </div>
-
-          <aside class="devis-side">
-            <div class="card-box totals-card">
-              <h3><svg class="i"><use href="#i-star"/></svg>Totaux</h3>
-              <div class="form-group"><label for="dv-tva">TVA</label>
-                <select id="dv-tva">
-                  <option value="20">TVA 20 %</option>
-                  <option value="10">TVA 10 % (travaux dans un logement de plus de 2 ans)</option>
-                  <option value="5.5">TVA 5,5 %</option>
-                  <option value="0">TVA 0 %</option>
-                  <option value="franchise">TVA non applicable, art. 293 B du CGI</option>
-                </select></div>
-              <div class="form-grid">
-                <div class="form-group"><label for="dv-remise">Remise</label><input type="number" id="dv-remise" min="0" step="0.01" value="0"></div>
-                <div class="form-group"><label for="dv-remise-type">Type</label><select id="dv-remise-type"><option value="%">%</option><option value="€">€ HT</option></select></div>
-              </div>
-              <div class="form-group"><label for="dv-acompte">Acompte à la signature (%)</label><input type="number" id="dv-acompte" min="0" max="100" step="1" value="30"></div>
-              <dl class="totaux" id="dv-totaux"></dl>
-            </div>
-            <div class="card-box side-actions">
-              <button class="btn btn-secondary btn-block" type="button" id="btn-devis-dupliquer"><svg class="i"><use href="#i-copy"/></svg>Dupliquer ce devis</button>
-              <p class="hint">Le PDF se télécharge sur votre appareil : vous pouvez ensuite l'envoyer au client par e-mail ou WhatsApp.</p>
-            </div>
-          </aside>
-        </form>
-      </div>
-    </section>
-
     <section class="panel" id="panel-clients">
       <div class="card-box" id="client-form-box">
         <h3 id="client-form-title">Ajouter un client</h3>
@@ -458,7 +293,6 @@
           <h3><svg class="i"><use href="#i-users"/></svg>Clients <span class="badge blue" id="clients-count">0</span></h3>
           <div class="tools">
             <div class="search"><svg class="i"><use href="#i-search"/></svg><input type="search" id="clients-search" placeholder="Nom, société, e-mail, téléphone"></div>
-            <button class="btn btn-secondary" type="button" id="btn-importer-clients" hidden>Importer les clients des devis existants</button>
           </div>
         </div>
         <div class="desktop-table-view table-scroll">
@@ -474,7 +308,7 @@
     <section class="panel" id="panel-profil">
       <div class="card-box">
         <h3><svg class="i"><use href="#i-users"/></svg>Mon profil</h3>
-        <p class="hint">Ce nom et ce téléphone apparaissent sur les devis que vous créez.</p>
+        <p class="hint">Ces informations complètent votre profil dans le portail.</p>
         <p id="profil-erreur" class="auth-error" role="alert"></p>
         <form id="form-profil" novalidate>
           <div class="form-grid">
@@ -534,25 +368,12 @@
       </div>
     </section>
 
-    <!-- Sélecteur de produits du catalogue -->
-    <div class="picker" id="picker" hidden>
-      <div class="picker-box" role="dialog" aria-modal="true" aria-label="Catalogue du devis">
-        <div class="picker-head">
-          <h3>Catalogue</h3>
-          <div class="search"><svg class="i"><use href="#i-search"/></svg><input type="search" id="picker-search" placeholder="Rechercher un produit..."></div>
-          <select id="picker-cat" aria-label="Catégorie"><option value="all">Toutes les catégories</option></select>
-          <button class="icon-btn" type="button" id="picker-close" aria-label="Fermer"><svg class="i"><use href="#i-x"/></svg></button>
-        </div>
-        <div class="picker-brands" id="picker-brands"></div>
-        <div class="picker-list" id="picker-list"></div>
-      </div>
-    </div>
   </main>
 </div>
 
 <div class="toasts" id="toasts" aria-live="polite"></div>
 
 <script src="assets/js/images-produits.js"></script>
-<script type="module" src="assets/js/admin.js?v=13"></script>
+<script type="module" src="assets/js/admin.js?v=14"></script>
 </body>
 </html>
