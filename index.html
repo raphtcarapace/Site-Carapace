@@ -30,8 +30,8 @@
     <link rel="preconnect" href="https://firestore.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
     <link rel="preload" as="image" href="assets/img/villa-1200.webp" type="image/webp" media="(min-width: 700px)">
-    <link rel="stylesheet" href="assets/css/style.css?v=8">
-    <link rel="stylesheet" href="assets/css/accueil.css?v=10">
+    <link rel="stylesheet" href="assets/css/style.css?v=9">
+    <link rel="stylesheet" href="assets/css/accueil.css?v=24">
 
     <!-- Données structurées (Google) -->
     <script type="application/ld+json">
@@ -152,7 +152,6 @@
 
 <!-- ================= ACCUEIL ================= -->
 <div id="page-home" class="page-section active">
-
   <section class="hero" id="accueil">
     <div class="hero-orb o1"></div><div class="hero-orb o2"></div>
     <div class="container hero-grid">
@@ -161,13 +160,23 @@
         <p class="domo-sansfil-line"><i></i> 100 % sans fil · sans travaux</p>
         <h1><span class="line"><span>La technologie</span></span><span class="line"><span>au service de</span></span><span class="line"><span class="text-grad">vos espaces</span></span></h1>
         <p class="hero-sub">Alarme et vidéosurveillance, et la maison connectée : automatismes, scénarios TaHoma, serrure et confort, en pilotage à distance.</p>
+        <div class="hero-offer">
+          <span class="hero-offer-icon"><svg aria-hidden="true"><use href="#i-tree"/></svg></span>
+          <div>
+            <strong>Offre de Noël</strong>
+            <p>Pour toute installation, <b>une tablette et sa programmation sont offertes</b> pour centraliser le pilotage de votre maison.</p>
+          </div>
+        </div>
         <div class="hero-actions">
           <a href="#contact" data-page="contact" class="btn btn-primary">Demander un devis <svg class="arrow"><use href="#i-arrow"/></svg></a>
           <a href="#configurateur" data-page="home" data-scroll="configurateur" class="btn btn-ghost"><svg><use href="#i-sliders"/></svg> Trouver ma configuration</a>
         </div>
       </div>
 
-      <div class="hero-visual" aria-hidden="true">
+      <div class="hero-visual hero-visual-composition" aria-hidden="true">
+        <div class="hero-holiday-frame">
+          <img src="assets/img/noel-tablette.webp?v=2" alt="" width="1200" height="896" fetchpriority="high">
+        </div>
         <div class="hero-frame">
           <picture>
             <source type="image/webp" srcset="assets/img/villa-700.webp 700w, assets/img/villa-1200.webp 1200w" sizes="(max-width: 1024px) 90vw, 520px">
@@ -745,7 +754,7 @@
 
 <script src="assets/js/images-produits.js?v=7"></script>
 <script src="assets/js/configurateur.js?v=7"></script>
-<script src="assets/js/site.js?v=8"></script>
+<script src="assets/js/site.js?v=11"></script>
 <script type="module" src="assets/js/firebase-site.js?v=8"></script>
 <script>
 (function () {
