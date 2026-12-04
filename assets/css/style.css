@@ -209,7 +209,7 @@ h1, h2, h3, h4 { font-family: var(--font-head); color: var(--ink); line-height: 
 .hero-orb.o1 { width: 420px; height: 420px; background: rgba(215,38,56,.35); top: 10%; right: 8%; }
 .hero-orb.o2 { width: 300px; height: 300px; background: rgba(249,115,22,.16); bottom: 5%; left: 30%; animation-delay: -6s; }
 @keyframes orb { to { transform: translate(-60px, 40px) scale(1.15); } }
-.hero-grid { display: grid; grid-template-columns: 1.08fr .92fr; gap: clamp(32px, 5vw, 72px); align-items: center; }
+.hero-grid { display: grid; grid-template-columns: 1fr 1.08fr; gap: clamp(32px, 5vw, 72px); align-items: center; }
 .hero-badge {
   display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px 8px 10px; border-radius: 999px;
   background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); font-size: 12.5px; font-weight: 700;
@@ -233,7 +233,7 @@ h1, h2, h3, h4 { font-family: var(--font-head); color: var(--ink); line-height: 
 .stat strong { display: block; font-family: var(--font-head); font-size: clamp(1.6rem, 2.6vw, 2.2rem); font-weight: 900; letter-spacing: -.03em; line-height: 1.1; }
 .stat span { font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: rgba(255,255,255,.66); }
 
-.hero-visual { position: relative; aspect-ratio: 4 / 5; max-height: 680px; justify-self: center; width: 100%; max-width: 520px; perspective: 1200px; }
+.hero-visual { position: relative; aspect-ratio: 4 / 5; max-height: 740px; justify-self: center; width: 100%; max-width: 580px; perspective: 1200px; }
 .hero-frame {
   position: absolute; inset: 0; border-radius: 32px; overflow: hidden;
   box-shadow: 0 60px 120px -40px rgba(0,0,0,.8), 0 0 0 1px rgba(255,255,255,.12);
